@@ -113,6 +113,13 @@ writes. The latency columns come from the CI machine, so they differ from the ta
 
 ![A passing CI run with the evaluation gate summary](docs/images/ci-evaluation-gate.png)
 
+The gate on a real change, in
+[pull request 1](https://github.com/Susmanth-Srinivas/Evalforge/pull/1). The first commit blocked
+one more safe prompt on dev, so the gate failed it. The second commit removed the cause and
+passed:
+
+![Two commits in a pull request, the first failing the gate and the second passing](docs/images/ci-gate-pull-request.png)
+
 Run the same check locally:
 
 ```bash
