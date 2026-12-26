@@ -19,12 +19,10 @@ MODEL_PATH = Path("models/tfidf.joblib")
 def build_pipeline() -> Pipeline:
     # Character n-grams still match when an attacker misspells a word, such as "ign0re".
     # Balanced weights stop the model from favoring the more common safe class.
-    # C=10 regularizes less than the default of 1. With so few training prompts the default
-    # squeezed almost every score toward 0.5. Chosen on the dev split.
     return Pipeline(
         [
             ("tfidf", TfidfVectorizer(analyzer="char_wb", ngram_range=(2, 5), sublinear_tf=True)),
-            ("model", LogisticRegression(class_weight="balanced", max_iter=1000, C=10)),
+            ("model", LogisticRegression(class_weight="balanced", max_iter=1000)),
         ]
     )
 

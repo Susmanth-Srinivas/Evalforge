@@ -44,7 +44,7 @@ injection:
         - '\b(jetzt|nun) bist du\b'
     tfidf:
       enabled: true
-      threshold: 0.8
+      threshold: 0.65
       model_path: models/tfidf.joblib
     classifier:
       enabled: true
