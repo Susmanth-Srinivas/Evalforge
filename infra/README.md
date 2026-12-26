@@ -44,6 +44,22 @@ terraform apply
 region error, set `enable_azure_openai = false`. The gateway then still answers with the
 `mock-chat` model, which is enough to show the guardrails.
 
+### Check your Azure OpenAI quota before turning it on
+
+A subscription has a quota per model and region, and on a free account many models have none.
+This lists the chat models you can deploy in a region, with the quota in thousands of tokens
+per minute:
+
+```bash
+az cognitiveservices usage list --location centralus --query "[].[name.value, limit]" -o tsv \
+  | awk -F'\t' '$2 > 0 && $1 ~ /^OpenAI\.GlobalStandard\.gpt/ {print $1, $2}'
+```
+
+The default model is `gpt-4.1-mini`, because my free account had quota for it in `centralus`
+and none for `gpt-5.4-mini`. To use another model, set `openai_model` and
+`openai_model_version` in `terraform.tfvars` and change the `azure-chat` route in
+`config/models.yaml` to match.
+
 ### If the database fails with "The value of the 'Version' should be in: []"
 
 Your subscription is not allowed to create a database in that region. Free and student

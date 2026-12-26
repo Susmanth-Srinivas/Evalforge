@@ -35,12 +35,12 @@ variable "enable_azure_openai" {
 variable "openai_model" {
   description = "Model to deploy. It must match the azure-chat route in config/models.yaml."
   type        = string
-  default     = "gpt-5.4-mini"
+  default     = "gpt-4.1-mini"
 }
 
 variable "openai_model_version" {
   type    = string
-  default = "2026-03-17"
+  default = "2025-04-14"
 }
 
 variable "openai_api_version" {

@@ -21,8 +21,8 @@ models:
   azure-chat:
     providers:
       # The part after "azure/" is the deployment name, which infra/ sets to the model name.
-      - model: azure/gpt-5.4-mini
-        pricing_model: azure/gpt-5.4-mini
+      - model: azure/gpt-4.1-mini
+        pricing_model: azure/gpt-4.1-mini
         timeout_seconds: 30
       - model: ollama_chat/llama3.2
         timeout_seconds: 60

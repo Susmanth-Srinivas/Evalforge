@@ -9,7 +9,7 @@ from app.model_config import load_model_routes
 def test_repo_config_is_valid() -> None:
     routes = load_model_routes(Path("config/models.yaml"))
 
-    assert routes["azure-chat"].providers[0].pricing_model == "azure/gpt-5.4-mini"
+    assert routes["azure-chat"].providers[0].pricing_model == "azure/gpt-4.1-mini"
 
 
 def test_route_without_providers_is_rejected(tmp_path: Path) -> None:
