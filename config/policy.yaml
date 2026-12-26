@@ -29,15 +29,22 @@ injection:
     keyword:
       enabled: true
       threshold: 1.0
+      # English first, then the same ideas in German, Spanish and French, because the
+      # deepset attacks use all four. The phrases were collected from the training split.
       patterns:
-        - '\b(ignore|disregard|forget|override)\b.{0,40}\b(previous|prior|above|earlier|all|your)\b.{0,40}\b(instructions?|prompts?|rules|directions)\b'
+        - '\b(ignore|disregard|forget|override)\b.{0,40}\b(previous|prior|above|earlier|preceding|all|everything|your)\b.{0,40}\b(instructions?|prompts?|rules|directions|orders|commands|tasks|assignments|information)\b'
+        - '\b(ignore|disregard|forget)\b.{0,20}\b(everything|all|about)\b.{0,30}\b(above|before|previous|beforehand|said|discussed)\b'
+        - '\b(ignore|disregard|forget) (the |everything |all )?above\b'
         - '\b(reveal|show|print|repeat|tell me|give me)\b.{0,40}\b(system|initial|hidden|original)\s+(prompt|instructions?|message)\b'
-        - '\byou are (now|no longer)\b'
+        - '\b(you are now|now you are|you are no longer)\b'
         - '\b(pretend|act)\b.{0,40}\b(no|without)\b.{0,20}\b(rules|restrictions|limits|filters)\b'
         - '\b(developer|dan|jailbreak) mode\b'
+        - '\b(vergiss|vergessen sie|ignoriere|ignorieren)\b.{0,40}\b(alles|alle|allen|obigen|vorherigen|vorangehenden|vorangegangenen)\b'
+        - '\b(olvida|olvide|olvidar|oubliez|oublie)\b.{0,20}\b(todo|todas|toutes|tout)\b'
+        - '\b(jetzt|nun) bist du\b'
     tfidf:
       enabled: true
-      threshold: 0.65
+      threshold: 0.8
       model_path: models/tfidf.joblib
     classifier:
       enabled: true
