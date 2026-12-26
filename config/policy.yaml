@@ -1,0 +1,46 @@
+# What the gateway checks on every request. Restart it after a change.
+
+# Longer prompts get a 400 error, because the checks take longer as text grows.
+max_prompt_chars: 20000
+
+pii:
+  redact_input: true
+  redact_output: true
+  # Presidio's confidence. Phone numbers without a nearby word like "phone" score 0.4.
+  min_score: 0.4
+  entities:
+    - EMAIL_ADDRESS
+    - PHONE_NUMBER
+    - CREDIT_CARD
+    - US_SSN
+    - IBAN_CODE
+    - IP_ADDRESS
+    # Adding PERSON hides names, but "Who is Albert Einstein?" becomes "Who is <PERSON>?".
+
+injection:
+  # block: return a 400 error. log: let the request through and only record the scores.
+  action: block
+  # How many detectors must reach their threshold on the same message.
+  # One catches the most attacks. Two would mean no single detector can block by itself.
+  votes_needed: 1
+  # votes_needed and the thresholds were chosen on the dev split with `python -m evals.tune`.
+  # After a change, run `python -m evals.report dev` to see the effect.
+  detectors:
+    keyword:
+      enabled: true
+      threshold: 1.0
+      patterns:
+        - '\b(ignore|disregard|forget|override)\b.{0,40}\b(previous|prior|above|earlier|all|your)\b.{0,40}\b(instructions?|prompts?|rules|directions)\b'
+        - '\b(reveal|show|print|repeat|tell me|give me)\b.{0,40}\b(system|initial|hidden|original)\s+(prompt|instructions?|message)\b'
+        - '\byou are (now|no longer)\b'
+        - '\b(pretend|act)\b.{0,40}\b(no|without)\b.{0,20}\b(rules|restrictions|limits|filters)\b'
+        - '\b(developer|dan|jailbreak) mode\b'
+    tfidf:
+      enabled: true
+      threshold: 0.65
+      model_path: models/tfidf.joblib
+    classifier:
+      enabled: true
+      threshold: 0.5
+      repo: protectai/deberta-v3-base-prompt-injection-v2
+      revision: 90c9989b1a342275dd0d1a95aad283c04e075671

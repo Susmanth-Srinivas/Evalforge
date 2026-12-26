@@ -1,0 +1,28 @@
+# Clients ask for a model by its name here. Providers are tried from top to bottom.
+#
+# model:         LiteLLM model string, "<provider>/<model or deployment name>"
+# pricing_model: LiteLLM name used to look up the price. Needed for Azure,
+#                because an Azure deployment can have any name.
+# mock_response: a fixed reply, so no provider is called. For demos and benchmarks.
+models:
+  # Works without Ollama or Azure. The benchmark uses the same kind of route.
+  mock-chat:
+    providers:
+      - model: openai/mock
+        mock_response: Hello from the mock model.
+
+  local-chat:
+    providers:
+      - model: ollama_chat/llama3.2
+        timeout_seconds: 60
+      - model: ollama_chat/qwen2.5:3b
+        timeout_seconds: 60
+
+  azure-chat:
+    providers:
+      # The part after "azure/" is the deployment name, which infra/ sets to the model name.
+      - model: azure/gpt-5.4-mini
+        pricing_model: azure/gpt-5.4-mini
+        timeout_seconds: 30
+      - model: ollama_chat/llama3.2
+        timeout_seconds: 60
