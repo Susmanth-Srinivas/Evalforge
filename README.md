@@ -185,6 +185,11 @@ One request to a local Ollama model, as Langfuse shows it:
 
 ![A trace in Langfuse with the guardrail and model steps](docs/images/langfuse-trace.png)
 
+A request answered by Azure OpenAI on the deployed gateway. Azure models have a known price, so
+the model step also shows what the call cost:
+
+![A trace of an Azure OpenAI request in Langfuse, with its cost](docs/images/langfuse-azure.png)
+
 A blocked prompt injection. The trace stops at the input guardrails, so the model was never
 called:
 
