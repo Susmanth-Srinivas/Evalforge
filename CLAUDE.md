@@ -21,8 +21,8 @@ endpoint, guardrails, and a CI evaluation gate. Act as Susmanth's pair programme
 3. Evaluation: score detectors on public datasets, fail the pull request below thresholds.
    Built.
 4. Tracing and deploy: Langfuse, latency benchmark, Terraform for Azure Container Apps.
-   Built, in review. The Terraform has been applied once, in `centralus`, with Azure OpenAI
-   turned off.
+   Built, in review. The Terraform has been applied in `centralus`, and the `azure-chat` route
+   has answered with Azure OpenAI (`gpt-4.1-mini`).
 
 ## Decisions
 

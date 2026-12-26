@@ -7,8 +7,8 @@ This folder creates everything the demo needs in one Azure resource group:
 - an Azure OpenAI model (optional)
 - a Log Analytics workspace for the container logs
 
-This has been applied to a free Azure subscription in `centralus` with
-`enable_azure_openai = false`. The Azure OpenAI part has not been applied yet.
+This has been applied to a free Azure subscription in `centralus`, with Azure OpenAI turned
+on, and the `azure-chat` route answered with `gpt-4.1-mini`.
 
 ## Before you start
 

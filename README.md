@@ -285,8 +285,9 @@ tests/            pytest tests, run against a real Postgres
 
 ## Current limits
 
-- The Azure deploy has only run with the mock model. The Azure OpenAI part of the Terraform
-  code passes `terraform validate` but has not been applied yet.
+- The Azure deploy has answered through Azure OpenAI (`gpt-4.1-mini`), but only for a few
+  test requests. It is taken down between demos. Falling back from one real model to another
+  is covered by tests with a fake provider and has not been tried live.
 - Text chat only. Streaming, tool calls and images return a 400 error.
 - The detectors are built for English. The classifier's authors say it does not cover jailbreaks
   or other languages.
